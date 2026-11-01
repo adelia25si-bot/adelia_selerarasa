@@ -46,6 +46,20 @@
                             </a>
                         </li>
 
+                        <li class="sidebar-item {{ request()->routeIs('pesanans.*') ? 'active' : '' }}">
+    <a href="{{ route('pesanans.index') }}" class="sidebar-link">
+        <i class="bi bi-receipt"></i>
+        <span>Kelola Pesanan</span>
+    </a>
+</li>
+
+<li class="sidebar-item {{ request()->routeIs('detail-pesanans.*') ? 'active' : '' }}">
+    <a href="{{ route('detail-pesanans.index') }}" class="sidebar-link">
+        <i class="bi bi-card-list"></i>
+        <span>Kelola Detail Pesanan</span>
+    </a>
+</li>
+
                         <li class="sidebar-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
                             <a href="{{ route('users.index') }}" class="sidebar-link">
                                 <i class="bi bi-people-fill"></i>

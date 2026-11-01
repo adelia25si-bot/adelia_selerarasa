@@ -1700,7 +1700,8 @@
     </div>
     <!-- Blog End -->
 
-
+    @include('layouts.partials.guest-pesanan')
+    @include('layouts.partials.guest-detail-pesanan')
     @include('layouts.partials.guest-footer')
 
 
