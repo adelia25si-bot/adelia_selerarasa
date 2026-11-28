@@ -24,11 +24,11 @@ class PesananController extends Controller
 
 
     public function create()
-{
+    {
     $pelanggans = Pelanggan::all();
 
     return view('pesanans.create', compact('pelanggans'));
-}
+    }
 
     /**
      * Store a newly created resource in storage.

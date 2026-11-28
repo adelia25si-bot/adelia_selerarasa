@@ -16,6 +16,15 @@
                 </div>
                 <div class="sidebar-menu">
                     <ul class="menu">
+                        <li class="sidebar-title">
+                            <i class="bi bi-person-circle"></i>
+                            {{ Auth::user()->name }}
+
+                            <span class="badge bg-primary ms-1">
+                                {{ ucfirst(Auth::user()->role) }}
+                            </span>
+                        </li>
+
                         <li class="sidebar-title">Menu</li>
 
                         <li class="sidebar-item {{ request()->is('admin') ? 'active' : '' }}">
@@ -47,18 +56,18 @@
                         </li>
 
                         <li class="sidebar-item {{ request()->routeIs('pesanans.*') ? 'active' : '' }}">
-    <a href="{{ route('pesanans.index') }}" class="sidebar-link">
-        <i class="bi bi-receipt"></i>
-        <span>Kelola Pesanan</span>
-    </a>
-</li>
+                            <a href="{{ route('pesanans.index') }}" class="sidebar-link">
+                                <i class="bi bi-receipt"></i>
+                                <span>Kelola Pesanan</span>
+                            </a>
+                        </li>
 
-<li class="sidebar-item {{ request()->routeIs('detail-pesanans.*') ? 'active' : '' }}">
-    <a href="{{ route('detail-pesanans.index') }}" class="sidebar-link">
-        <i class="bi bi-card-list"></i>
-        <span>Kelola Detail Pesanan</span>
-    </a>
-</li>
+                        <li class="sidebar-item {{ request()->routeIs('detail-pesanans.*') ? 'active' : '' }}">
+                            <a href="{{ route('detail-pesanans.index') }}" class="sidebar-link">
+                                <i class="bi bi-card-list"></i>
+                                <span>Kelola Detail Pesanan</span>
+                            </a>
+                        </li>
 
                         <li class="sidebar-item {{ request()->routeIs('users.*') ? 'active' : '' }}">
                             <a href="{{ route('users.index') }}" class="sidebar-link">
@@ -396,6 +405,17 @@
                                 <i class="bi bi-cash"></i>
                                 <span>Donate</span>
                             </a>
+                        </li>
+
+                        <li class="sidebar-item">
+                            <form action="{{ route('logout') }}" method="POST">
+                                @csrf
+                                <button type="submit" class="sidebar-link"
+                                    style="border: none; background: none; width: 100%; text-align: left;">
+                                    <i class="bi bi-box-arrow-right"></i>
+                                    <span>Logout</span>
+                                </button>
+                            </form>
                         </li>
 
                     </ul>

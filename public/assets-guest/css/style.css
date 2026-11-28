@@ -133,7 +133,7 @@ h4, h5, h6, .h4, .h5, .h6 {
         transition: .5s;
         opacity: 0;
     }
-    
+
     .navbar .nav-item:hover .dropdown-menu {
         transform: rotateX(0deg);
         visibility: visible;
@@ -468,6 +468,34 @@ h4, h5, h6, .h4, .h5, .h6 {
 }
 /*** Footer End ***/
 
+/* Navbar Adjustment */
+@media (min-width: 992px) {
+    .nav-bar .navbar-brand img {
+        height: 65px !important;
+    }
+
+    .nav-bar .navbar-nav.mx-auto {
+        margin-left: 15px !important;
+        margin-right: auto !important;
+    }
+
+    .nav-bar .navbar-nav .nav-link {
+        padding: 8px 7px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    .nav-bar .btn-search {
+        margin-right: 12px !important;
+        flex-shrink: 0;
+    }
+
+    .nav-bar .navbar-collapse > .btn {
+        white-space: nowrap;
+        padding: 10px 16px !important;
+        flex-shrink: 0;
+    }
+}
 
 
 

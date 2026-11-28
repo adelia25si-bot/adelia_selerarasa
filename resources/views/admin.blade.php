@@ -21,7 +21,7 @@
 
 <body>
     <div id="app">
-    @include('layouts.partials.sidebar')
+        @include('layouts.partials.sidebar')
         <div id="main">
             <header class="mb-3">
                 <a href="#" class="burger-btn d-block d-xl-none">
@@ -30,13 +30,52 @@
             </header>
 
 
-@yield('content')
+            @yield('content')
 
-    <div class="page-heading">
-        <h3>Statistika Selera Rasa</h3>
-    </div>
+            <div class="page-heading">
+                <h3>Statistika Selera Rasa</h3>
+            </div>
 
             <div class="page-content">
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stats-icon purple">
+                                        <i class="bi bi-receipt"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h5>Kelola Pesanan</h5>
+                                        <p class="text-muted mb-2">Kelola data pesanan pelanggan.</p>
+                                        <a href="{{ route('pesanans.index') }}" class="btn btn-primary btn-sm">
+                                            Buka Pesanan
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="d-flex align-items-center">
+                                    <div class="stats-icon blue">
+                                        <i class="bi bi-card-list"></i>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h5>Kelola Detail Pesanan</h5>
+                                        <p class="text-muted mb-2">Kelola rincian setiap pesanan.</p>
+                                        <a href="{{ route('detail-pesanans.index') }}" class="btn btn-primary btn-sm">
+                                            Buka Detail Pesanan
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
                 <section class="row">
                     <div class="col-12 col-lg-9">
                         <div class="row">
@@ -131,8 +170,8 @@
                                         <div class="row">
                                             <div class="col-6">
                                                 <div class="d-flex align-items-center">
-                                                    <svg class="bi text-primary" width="32" height="32" fill="blue"
-                                                        style="width:10px">
+                                                    <svg class="bi text-primary" width="32" height="32"
+                                                        fill="blue" style="width:10px">
                                                         <use
                                                             xlink:href="{{ asset('assets-admin/assets/vendors/bootstrap-icons/bootstrap-icons.svg') }}#circle-fill" />
                                                     </svg>
@@ -149,8 +188,8 @@
                                         <div class="row">
                                             <div class="col-6">
                                                 <div class="d-flex align-items-center">
-                                                    <svg class="bi text-success" width="32" height="32" fill="blue"
-                                                        style="width:10px">
+                                                    <svg class="bi text-success" width="32" height="32"
+                                                        fill="blue" style="width:10px">
                                                         <use
                                                             xlink:href="assets/vendors/bootstrap-icons/bootstrap-icons.svg#circle-fill" />
                                                     </svg>
@@ -167,8 +206,8 @@
                                         <div class="row">
                                             <div class="col-6">
                                                 <div class="d-flex align-items-center">
-                                                    <svg class="bi text-danger" width="32" height="32" fill="blue"
-                                                        style="width:10px">
+                                                    <svg class="bi text-danger" width="32" height="32"
+                                                        fill="blue" style="width:10px">
                                                         <use
                                                             xlink:href="assets/vendors/bootstrap-icons/bootstrap-icons.svg#circle-fill" />
                                                     </svg>
@@ -204,7 +243,8 @@
                                                         <td class="col-3">
                                                             <div class="d-flex align-items-center">
                                                                 <div class="avatar avatar-md">
-                                                                    <img src="{{ asset('assets-admin/assets/images/faces/5.jpg') }}">
+                                                                    <img
+                                                                        src="{{ asset('assets-admin/assets/images/faces/5.jpg') }}">
                                                                 </div>
                                                                 <p class="font-bold ms-3 mb-0">Lisa</p>
                                                             </div>
@@ -217,7 +257,8 @@
                                                         <td class="col-3">
                                                             <div class="d-flex align-items-center">
                                                                 <div class="avatar avatar-md">
-                                                                    <img src="{{ asset('assets-admin/assets/images/faces/2.jpg') }}">
+                                                                    <img
+                                                                        src="{{ asset('assets-admin/assets/images/faces/2.jpg') }}">
                                                                 </div>
                                                                 <p class="font-bold ms-3 mb-0">Nael</p>
                                                             </div>
@@ -239,7 +280,8 @@
                             <div class="card-body py-4 px-5">
                                 <div class="d-flex align-items-center">
                                     <div class="avatar avatar-xl">
-                                        <img src="{{ asset('assets-admin/assets/images/faces/1.jpg') }}" alt="Face 1">
+                                        <img src="{{ asset('assets-admin/assets/images/faces/1.jpg') }}"
+                                            alt="Face 1">
                                     </div>
                                     <div class="ms-3 name">
                                         <h5 class="font-bold">Selera Rasa</h5>
@@ -281,7 +323,8 @@
                                     </div>
                                 </div>
                                 <div class="px-4">
-                                    <button class='btn btn-block btn-xl btn-light-primary font-bold mt-3'>Lihat Pesanan</button>
+                                    <button class='btn btn-block btn-xl btn-light-primary font-bold mt-3'>Lihat
+                                        Pesanan</button>
                                 </div>
                             </div>
                         </div>
@@ -311,12 +354,12 @@
         </div>
     </div>
     <script src="{{ asset('assets-admin/assets/vendors/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
-<script src="{{ asset('assets-admin/assets/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('assets-admin/assets/js/bootstrap.bundle.min.js') }}"></script>
 
-<script src="{{ asset('assets-admin/assets/vendors/apexcharts/apexcharts.js') }}"></script>
-<script src="{{ asset('assets-admin/assets/js/pages/dashboard.js') }}"></script>
+    <script src="{{ asset('assets-admin/assets/vendors/apexcharts/apexcharts.js') }}"></script>
+    <script src="{{ asset('assets-admin/assets/js/pages/dashboard.js') }}"></script>
 
-<script src="{{ asset('assets-admin/assets/js/main.js') }}"></script>
+    <script src="{{ asset('assets-admin/assets/js/main.js') }}"></script>
 </body>
 
 </html>

@@ -22,7 +22,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $detail->pesanan_id }}</td>
-                               <td>{{ $detail->nama_menu }}</td>
+                                <td>{{ $detail->nama_menu }}</td>
                                 <td>{{ $detail->jumlah }}</td>
                                 <td>Rp {{ number_format($detail->subtotal, 0, ',', '.') }}</td>
                             </tr>

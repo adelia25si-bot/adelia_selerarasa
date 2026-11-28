@@ -1,3 +1,4 @@
+
 <?php
 
 use App\Http\Controllers\AuthController;
@@ -5,10 +6,12 @@ use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\MenuController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\UserController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\DetailPesananController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Http\Request;
 
+// ROUTE UMUM
 
 Route::get('/', function () {
     $pesanans = \App\Models\Pesanan::with('pelanggan')->get();
@@ -42,32 +45,75 @@ Route::get('/guest', function () {
     return view('guest', compact('pesanans', 'detailPesanans'));
 });
 
-Route::get('/admin', function () {
-    return view('admin');
-});
-
-Route::resource('menus', MenuController::class);
-
-Route::resource('kategoris', KategoriController::class);
-
-Route::resource('pelanggans', PelangganController::class);
-
-Route::resource('users', UserController::class);
-
 Route::get('/contact', function () {
     return view('contact');
 });
 
+// LOGIN, REGISTER DAN LOGOUT
+
 Route::get('/auth', function () {
     return view('login');
-});
+})->name('login');
 
 Route::post('/auth', [AuthController::class, 'login']);
 
-Route::get('/dashboard', function () {
-    return view('admin');
-})->name('dashboard');
+Route::get('/register', function () {
+    return view('register');
+})->name('register');
 
-Route::resource('pesanans', PesananController::class);
+Route::post('/register', [AuthController::class, 'register']);
 
-Route::resource('detail-pesanans', DetailPesananController::class);
+// FORGOT PASSWORD
+Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])
+    ->middleware('guest')
+    ->name('password.request');
+
+Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])
+    ->middleware('guest')
+    ->name('password.email');
+
+// RESET PASSWORD
+Route::get('/reset-password/{token}', function (
+    Request $request,
+    string $token
+) {
+    return view('reset-password', [
+        'token' => $token,
+        'email' => $request->email,
+    ]);
+})->middleware('guest')->name('password.reset');
+
+Route::post('/reset-password', [AuthController::class, 'resetPassword'])
+    ->middleware('guest')
+    ->name('password.update');
+
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('logout');
+
+
+// ROUTE KHUSUS ADMIN
+
+Route::middleware(['auth', 'checkrole:admin'])->group(function () {
+
+    Route::get('/admin', function () {
+        return view('admin');
+    });
+
+    Route::get('/dashboard', function () {
+        return view('admin');
+    })->name('dashboard');
+
+    Route::resource('menus', MenuController::class);
+
+    Route::resource('kategoris', KategoriController::class);
+
+    Route::resource('pelanggans', PelangganController::class);
+
+    Route::resource('users', UserController::class);
+
+    Route::resource('pesanans', PesananController::class);
+
+    Route::resource('detail-pesanans', DetailPesananController::class);
+
+});
