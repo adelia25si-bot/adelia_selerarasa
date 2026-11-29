@@ -1272,45 +1272,59 @@
                                 CATERING</small>
                             <h1 class="display-5 mb-5">Pilih paket catering sesuai kebutuhan acara Anda.</h1>
                         </div>
-                        <div class="row g-4 form">
+                        <form action="{{ route('catering.store') }}" method="POST" class="row g-4">
+                            @csrf
                             <div class="col-lg-4 col-md-6">
-                                <input type="text" class="form-control border-primary p-2"
-                                    placeholder="Nama Pemesan">
+                                <input type="text" name="nama_pemesan" class="form-control border-primary p-2"
+                                    placeholder="Nama Pemesan" required>
                             </div>
                             <div class="col-lg-4 col-md-6">
-                                <input type="text" class="form-control border-primary p-2" placeholder="Kontak">
+                                <input type="text" name="kontak" class="form-control border-primary p-2"
+                                    placeholder="Kontak" required>
                             </div>
                             <div class="col-lg-4 col-md-6">
-                                <input type="text" class="form-control border-primary p-2"
-                                    placeholder="Menu Yang Dipesan">
+                                <select name="menu_id" class="form-control border-primary p-2" required>
+                                    <option value="">Pilih Menu</option>
+                                    @foreach ($menus as $menu)
+                                        <option value="{{ $menu->id }}">{{ $menu->nama_menu }}</option>
+                                    @endforeach
+                                </select>
                             </div>
+
                             <div class="col-lg-4 col-md-6">
-                                <input type="number" class="form-control border-primary p-2"
-                                    placeholder="Jumlah Pesanan">
+                                <input type="number" name="jumlah" min="1"
+                                    class="form-control border-primary p-2" placeholder="Jumlah Pesanan" required>
                             </div>
+
                             <div class="col-lg-4 col-md-6">
-                                <input type="date" class="form-control border-primary p-2"
-                                    placeholder="Tanggal Acara">
+                                <input type="date" name="tanggal_acara" class="form-control border-primary p-2"
+                                    required>
                             </div>
+
                             <div class="col-lg-4 col-md-6">
-                                <input type="text" class="form-control border-primary p-2"
-                                    placeholder="Jenis Acara">
+                                <input type="text" name="jenis_acara" class="form-control border-primary p-2"
+                                    placeholder="Jenis Acara" required>
                             </div>
+
                             <div class="col-lg-4 col-md-6">
-                                <input type="text" class="form-control border-primary p-2"
-                                    placeholder="Alamat Pengantaran">
+                                <input type="text" name="alamat" class="form-control border-primary p-2"
+                                    placeholder="Alamat Pengantaran" required>
                             </div>
+
                             <div class="col-lg-4 col-md-6">
-                                <input type="text" class="form-control border-primary p-2" placeholder="Catatan">
+                                <input type="text" name="catatan" class="form-control border-primary p-2"
+                                    placeholder="Catatan">
                             </div>
+
                             <div class="col-lg-4 col-md-6">
-                                <input type="email" class="form-control border-primary p-2" placeholder="Email">
+                                <input type="email" name="email" class="form-control border-primary p-2"
+                                    placeholder="Email" required>
                             </div>
                             <div class="col-12 text-center">
                                 <button type="submit" class="btn btn-primary px-5 py-3 rounded-pill">Pesan
                                     Sekarang</button>
                             </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
                 <div class="col-1">
@@ -1347,10 +1361,10 @@
                                     class="fas fa-share-alt"></i></a>
                             <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
                                     class="fab fa-facebook-f"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
-                                    class="fab fa-twitter"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
-                                    class="fab fa-instagram"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
+                                href=""><i class="fab fa-twitter"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
+                                href=""><i class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>

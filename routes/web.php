@@ -10,12 +10,17 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\DetailPesananController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
+use Laravel\Socialite\Facades\Socialite;
+use App\Http\Controllers\CateringController;
+use App\Models\Menu;
 
 // ROUTE UMUM
 
 Route::get('/', function () {
     $pesanans = \App\Models\Pesanan::with('pelanggan')->get();
 
+    $menus = Menu::all();
+
     $detailPesanans = \Illuminate\Support\Facades\DB::table('detail_pesanans')
         ->join('pesanans', 'detail_pesanans.pesanan_id', '=', 'pesanans.id')
         ->join('menus', 'detail_pesanans.menu_id', '=', 'menus.id')
@@ -26,12 +31,14 @@ Route::get('/', function () {
         )
         ->get();
 
-    return view('guest', compact('pesanans', 'detailPesanans'));
+    return view('guest', compact('pesanans', 'detailPesanans', 'menus'));
 });
 
 Route::get('/guest', function () {
     $pesanans = \App\Models\Pesanan::with('pelanggan')->get();
 
+    $menus = Menu::all();
+
     $detailPesanans = \Illuminate\Support\Facades\DB::table('detail_pesanans')
         ->join('pesanans', 'detail_pesanans.pesanan_id', '=', 'pesanans.id')
         ->join('menus', 'detail_pesanans.menu_id', '=', 'menus.id')
@@ -42,11 +49,7 @@ Route::get('/guest', function () {
         )
         ->get();
 
-    return view('guest', compact('pesanans', 'detailPesanans'));
-});
-
-Route::get('/contact', function () {
-    return view('contact');
+    return view('guest', compact('pesanans', 'detailPesanans', 'menus'));
 });
 
 // LOGIN, REGISTER DAN LOGOUT
@@ -62,6 +65,13 @@ Route::get('/register', function () {
 })->name('register');
 
 Route::post('/register', [AuthController::class, 'register']);
+
+// GOOGLE LOGIN
+Route::get('/google/redirect', [AuthController::class, 'redirectToGoogle'])
+    ->name('google.redirect');
+
+Route::get('/google/callback', [AuthController::class, 'handleGoogleCallback'])
+    ->name('google.callback');
 
 // FORGOT PASSWORD
 Route::get('/forgot-password', [AuthController::class, 'forgotPassword'])
@@ -115,5 +125,6 @@ Route::middleware(['auth', 'checkrole:admin'])->group(function () {
     Route::resource('pesanans', PesananController::class);
 
     Route::resource('detail-pesanans', DetailPesananController::class);
-
 });
+ Route::post('/catering', [CateringController::class, 'store'])
+    ->name('catering.store');

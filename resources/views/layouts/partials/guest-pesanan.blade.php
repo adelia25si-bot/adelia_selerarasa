@@ -22,7 +22,7 @@
                             <tr>
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $pesanan->pelanggan->nama_pelanggan ?? '-' }}</td>
-                                <td>{{ $pesanan->tanggal_pesanan }}</td>
+                                <td>{{ $pesanan->tanggal_acara ?? $pesanan->tanggal_pesanan }}</td>
                                 <td>Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}</td>
                                 <td>{{ $pesanan->status }}</td>
                             </tr>

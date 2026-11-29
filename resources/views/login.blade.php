@@ -40,6 +40,10 @@
             </div>
 
             <button type="submit" class="btn btn-primary">Login</button>
+            <a href="{{ route('google.redirect') }}" class="btn btn-outline-dark w-100 mt-3">
+                <img src="https://www.google.com/favicon.ico" width="18" class="me-2" alt="Google">
+                Login dengan Google
+            </a>
             <p class="mt-3">
                 Belum punya akun?
                 <a href="{{ route('register') }}">Register di sini</a>
