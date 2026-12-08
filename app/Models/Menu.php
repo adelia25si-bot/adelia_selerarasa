@@ -13,4 +13,9 @@ class Menu extends Model
         'harga',
         'gambar',
     ];
+
+     public function multipleuploads()
+    {
+        return $this->hasMany(Multipleuploads::class, 'menu_id');
+    }
 }

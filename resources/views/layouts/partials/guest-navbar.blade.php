@@ -28,25 +28,60 @@
                       </div>
                       <a href="{{ url('/contact') }}" class="nav-item nav-link text-nowrap">Contact Us</a>
                       @if (auth()->check())
-                          <div class="d-flex align-items-center">
-                              <span class="nav-item nav-link text-nowrap">
-                                  <i class="fas fa-user-circle"></i>
-                                  {{ Auth::user()->name }}
-                                  <span class="badge bg-primary ms-1">
-                                      {{ ucfirst(Auth::user()->role) }}
-                                  </span>
-                              </span>
 
-                              <form action="{{ route('logout') }}" method="POST" class="d-inline">
-                                  @csrf
-                                  <button type="submit" class="nav-item nav-link border-0 bg-transparent  text-nowrap">
-                                      Logout
-                                  </button>
-                              </form>
+                          <div class="nav-item dropdown">
+                              <a href="#" class="nav-link dropdown-toggle d-flex align-items-center text-nowrap"
+                                  data-bs-toggle="dropdown">
+
+                                  @if (Auth::user()->profile_picture)
+                                      <img src="{{ Storage::url(Auth::user()->profile_picture) }}" alt="Profile"
+                                          class="rounded-circle me-2" style="width:32px;height:32px;object-fit:cover;">
+                                  @else
+                                      <i class="fas fa-user-circle me-2" style="font-size:25px;"></i>
+                                  @endif
+
+                                  {{ Auth::user()->name }}
+
+                              </a>
+
+                              <div class="dropdown-menu dropdown-menu-end shadow border-0">
+
+                                  <div class="px-3 py-2">
+                                      <div class="fw-bold">{{ Auth::user()->name }}</div>
+                                      <span class="badge bg-primary">
+                                          {{ ucfirst(Auth::user()->role) }}
+                                      </span>
+                                  </div>
+
+                                  <div class="dropdown-divider"></div>
+
+                                  <a href="{{ route('profile.show') }}" class="dropdown-item">
+                                      <i class="fas fa-user me-2"></i>
+                                      My Profile
+                                  </a>
+
+                                  <a href="{{ route('profile.edit') }}" class="dropdown-item">
+                                      <i class="fas fa-edit me-2"></i>
+                                      Edit Profile
+                                  </a>
+
+                                  <div class="dropdown-divider"></div>
+
+                                  <form action="{{ route('logout') }}" method="POST">
+                                      @csrf
+                                      <button type="submit" class="dropdown-item text-danger">
+                                          <i class="fas fa-sign-out-alt me-2"></i>
+                                          Logout
+                                      </button>
+                                  </form>
+
+                              </div>
                           </div>
                       @else
                           <a href="{{ url('/auth') }}" class="nav-item nav-link">Login</a>
+
                       @endif
+
                   </div>
                   <button class="btn-search btn btn-primary btn-md-square me-4 rounded-circle d-none d-lg-inline-flex"
                       data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search"></i></button>

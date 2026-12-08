@@ -592,667 +592,86 @@
     <!-- Events End -->
 
 
+
     <!-- Menu Start -->
     <div class="container-fluid menu bg-light py-6 my-6">
         <div class="container">
-            <div class="text-center wow bounceInUp" data-wow-delay="0.1s">
+            <div class="text-center mb-5">
                 <small
-                    class="d-inline-block fw-bold text-dark text-uppercase bg-light border border-primary rounded-pill px-4 py-1 mb-3">Our
-                    Menu</small>
-                <h1 class="display-5 mb-5">Most Popular Food in the World</h1>
+                    class="d-inline-block fw-bold text-dark text-uppercase bg-light border border-primary rounded-pill px-4 py-1 mb-3">
+                    Our Menu
+                </small>
+                <h1 class="display-5 mb-3">Menu Selera Rasa</h1>
+                <p>Pilihan menu lezat untuk menemani harimu.</p>
             </div>
-            <div class="tab-class text-center">
-                <ul class="nav nav-pills d-inline-flex justify-content-center mb-5 wow bounceInUp"
-                    data-wow-delay="0.1s">
-                    <li class="nav-item p-2">
-                        <a class="d-flex py-2 mx-2 border border-primary bg-white rounded-pill active"
-                            data-bs-toggle="pill" href="#tab-6">
-                            <span class="text-dark" style="width: 150px;">Semua Menu</span>
-                        </a>
-                    </li>
-                    <li class="nav-item p-2">
-                        <a class="d-flex py-2 mx-2 border border-primary bg-white rounded-pill" data-bs-toggle="pill"
-                            href="#tab-7">
-                            <span class="text-dark" style="width: 150px;">Makanan Utama</span>
-                        </a>
-                    </li>
-                    <li class="nav-item p-2">
-                        <a class="d-flex py-2 mx-2 border border-primary bg-white rounded-pill" data-bs-toggle="pill"
-                            href="#tab-8">
-                            <span class="text-dark" style="width: 150px;">Minuman</span>
-                        </a>
-                    </li>
-                    <li class="nav-item p-2">
-                        <a class="d-flex py-2 mx-2 border border-primary bg-white rounded-pill" data-bs-toggle="pill"
-                            href="#tab-9">
-                            <span class="text-dark" style="width: 150px;">Snack</span>
-                        </a>
-                    </li>
-                    <li class="nav-item p-2">
-                        <a class="d-flex py-2 mx-2 border border-primary bg-white rounded-pill" data-bs-toggle="pill"
-                            href="#tab-10">
-                            <span class="text-dark" style="width: 150px;">Paket Spesial</span>
-                        </a>
-                    </li>
-                </ul>
-                <div class="tab-content">
-                    <div id="tab-6" class="tab-pane fade show p-0 active">
-                        <div class="row g-4">
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.1s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuA.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Nasi Ayam</h4>
-                                            <h4 class="text-primary">Rp15.000</h4>
-                                        </div>
-                                        <p class="mb-0">Nasi hangat dengan ayam berbumbu lezat.</p>
+
+            <div class="row g-4">
+                @forelse ($menus as $menu)
+                    <div class="col-lg-6 d-flex">
+                        <div class="menu-item bg-white p-3 h-100 w-100"
+                            style="border-radius: 14px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            border: 1px solid #f3eee6;">
+
+                            <!-- Informasi Menu -->
+                            <div class="d-flex align-items-start">
+                                @if ($menu->gambar)
+                                    <img src="{{ asset('storage/' . $menu->gambar) }}" alt="{{ $menu->nama_menu }}"
+                                        style="width: 90px;
+                       height: 90px;
+                       object-fit: cover;
+                       border-radius: 50%;">
+                                @endif
+
+                                <div class="w-100 ps-4">
+                                    <div
+                                        class="d-flex justify-content-between align-items-center border-bottom border-primary pb-2 mb-2">
+                                        <h4 class="mb-0">{{ $menu->nama_menu }}</h4>
+
+                                        <h4 class="text-primary mb-0">
+                                            Rp{{ number_format($menu->harga, 0, ',', '.') }}
+                                        </h4>
                                     </div>
+
+                                    <p class="mb-1">{{ $menu->kategori }}</p>
+                                    <p class="mb-0">{{ $menu->deskripsi }}</p>
                                 </div>
                             </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.2s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuB.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Nasi Rendang</h4>
-                                            <h4 class="text-primary">Rp20.000</h4>
-                                        </div>
-                                        <p class="mb-0">Rendang sapi gurih dengan bumbu khas.</p>
+
+                            <!-- Galeri Foto Tambahan -->
+                            @if ($menu->multipleuploads->count() > 0)
+                                <div class="mt-3 pt-3" style="border-top: 1px solid #eee8df;">
+
+                                    <small class="text-muted fw-bold d-block mb-2">
+                                        Foto lainnya
+                                    </small>
+
+                                    <div class="d-flex flex-wrap gap-2">
+                                        @foreach ($menu->multipleuploads as $foto)
+                                            <img src="{{ asset('storage/' . $foto->filename) }}"
+                                                alt="Foto {{ $menu->nama_menu }}"
+                                                style="width: 76px;
+                               height: 76px;
+                               object-fit: cover;
+                               border-radius: 10px;">
+                                        @endforeach
                                     </div>
                                 </div>
-                            </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.3s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuC.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Ayam Bakar</h4>
-                                            <h4 class="text-primary">Rp18.000</h4>
-                                        </div>
-                                        <p class="mb-0">Ayam bakar dengan bumbu yang meresap.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.4s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuD.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Ayam Geprek</h4>
-                                            <h4 class="text-primary">Rp15.000</h4>
-                                        </div>
-                                        <p class="mb-0">Ayam crispy dengan sambal pilihan.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.5s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuE.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Es Teh</h4>
-                                            <h4 class="text-primary">Rp5.000</h4>
-                                        </div>
-                                        <p class="mb-0">Teh manis segar untuk menemani makanan.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.6s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuF.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Es Jeruk</h4>
-                                            <h4 class="text-primary">Rp7.000</h4>
-                                        </div>
-                                        <p class="mb-0">Minuman jeruk segar dan menyegarkan.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.7s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuG.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Snack Box</h4>
-                                            <h4 class="text-primary">Rp12.000</h4>
-                                        </div>
-                                        <p class="mb-0">Aneka camilan dalam satu paket praktis.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6 wow bounceInUp" data-wow-delay="0.8s">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"src="{{ asset('assets-guest/img/menuH.jpg') }}"
-                                        alt="" style="width: 80px; height: 80px; object-fit: cover;">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Nasi Box</h4>
-                                            <h4 class="text-primary">Rp20.000</h4>
-                                        </div>
-                                        <p class="mb-0">Paket nasi lengkap untuk berbagai acara.</p>
-                                    </div>
-                                </div>
-                            </div>
+                            @endif
+
                         </div>
                     </div>
-                    <div id="tab-7" class="tab-pane fade show p-0">
-                        <div class="row g-4">
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-01.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Argentinian</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-03.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Crispy</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-05.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sabudana Tikki</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-07.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Blooming</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-08.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Argentinian</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-03.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Lemon</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-02.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Water Drink</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-01.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Salty lemon</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+
+                @empty
+                    <div class="col-12 text-center">
+                        <p>Belum ada menu yang tersedia.</p>
                     </div>
-                    <div id="tab-8" class="tab-pane fade show p-0">
-                        <div class="row g-4">
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-01.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Crispy water</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-02.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Juice</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-03.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Orange</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-04.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Apple Juice</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-05.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Banana</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-06.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sweet Water</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-07.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Hot Coffee</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-08.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sweet Potato</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="tab-9" class="tab-pane fade show p-0">
-                        <div class="row g-4">
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-06.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sabudana Tikki</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-07.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Crispy</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-09.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Pizza</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-02.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Bacon</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-03.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Chicken</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-05.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Blooming</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-07.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sweet</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-09.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Argentinian</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="tab-10" class="tab-pane fade show p-0">
-                        <div class="row g-4">
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-06.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sabudana Tikki</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-07.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Crispy</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-09.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Pizza</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-02.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Bacon</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-03.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Chicken</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-05.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Blooming</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-07.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Sweet</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col-lg-6">
-                                <div class="menu-item d-flex align-items-center">
-                                    <img class="flex-shrink-0 img-fluid rounded-circle"
-                                        src="{{ asset('assets-guest/img/menu-09.jpg') }}" alt="">
-                                    <div class="w-100 d-flex flex-column text-start ps-4">
-                                        <div
-                                            class="d-flex justify-content-between border-bottom border-primary pb-2 mb-2">
-                                            <h4>Argentinian</h4>
-                                            <h4 class="text-primary">$90</h4>
-                                        </div>
-                                        <p class="mb-0">Consectetur adipiscing elit sed dwso eiusmod tempor
-                                            incididunt ut labore.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                @endforelse
             </div>
         </div>
     </div>
     <!-- Menu End -->
+
 
 
     <!-- Book Us Start -->
@@ -1361,10 +780,10 @@
                                     class="fas fa-share-alt"></i></a>
                             <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
                                     class="fab fa-facebook-f"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-twitter"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-instagram"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-twitter"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1379,12 +798,12 @@
                         <div class="team-icon d-flex flex-column justify-content-center m-4">
                             <a class="share btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
                                     class="fas fa-share-alt"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-facebook-f"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-twitter"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-instagram"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-twitter"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1399,12 +818,12 @@
                         <div class="team-icon d-flex flex-column justify-content-center m-4">
                             <a class="share btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
                                     class="fas fa-share-alt"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-facebook-f"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-twitter"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-instagram"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-twitter"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1419,12 +838,12 @@
                         <div class="team-icon d-flex flex-column justify-content-center m-4">
                             <a class="share btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
                                     class="fas fa-share-alt"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-facebook-f"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-twitter"></i></a>
-                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2"
-                                href=""><i class="fab fa-instagram"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-facebook-f"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-twitter"></i></a>
+                            <a class="share-link btn btn-primary btn-md-square rounded-circle mb-2" href=""><i
+                                    class="fab fa-instagram"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1724,8 +1143,8 @@
         <div class="container">
             <div class="row">
                 <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <span class="text-light"><a href="#"><i
-                                class="fas fa-copyright text-light me-2"></i>Selera Rasa</a>, All right
+                    <span class="text-light"><a href="#"><i class="fas fa-copyright text-light me-2"></i>Selera
+                            Rasa</a>, All right
                         reserved.</span>
                 </div>
                 <div class="col-md-6 my-auto text-center text-md-end text-white">

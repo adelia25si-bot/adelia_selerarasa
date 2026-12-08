@@ -13,13 +13,15 @@ use Illuminate\Http\Request;
 use Laravel\Socialite\Facades\Socialite;
 use App\Http\Controllers\CateringController;
 use App\Models\Menu;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\MultipleuploadsController;
 
 // ROUTE UMUM
 
 Route::get('/', function () {
     $pesanans = \App\Models\Pesanan::with('pelanggan')->get();
 
-    $menus = Menu::all();
+   $menus = Menu::with('multipleuploads')->get();
 
     $detailPesanans = \Illuminate\Support\Facades\DB::table('detail_pesanans')
         ->join('pesanans', 'detail_pesanans.pesanan_id', '=', 'pesanans.id')
@@ -37,7 +39,7 @@ Route::get('/', function () {
 Route::get('/guest', function () {
     $pesanans = \App\Models\Pesanan::with('pelanggan')->get();
 
-    $menus = Menu::all();
+$menus = Menu::with('multipleuploads')->get();
 
     $detailPesanans = \Illuminate\Support\Facades\DB::table('detail_pesanans')
         ->join('pesanans', 'detail_pesanans.pesanan_id', '=', 'pesanans.id')
@@ -101,6 +103,21 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')
     ->name('logout');
 
+// ROUTE PROFILE USER
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'show'])
+        ->name('profile.show');
+
+    Route::get('/profile/edit', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
+
+    Route::put('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+});
 
 // ROUTE KHUSUS ADMIN
 
@@ -125,6 +142,16 @@ Route::middleware(['auth', 'checkrole:admin'])->group(function () {
     Route::resource('pesanans', PesananController::class);
 
     Route::resource('detail-pesanans', DetailPesananController::class);
+
+      // MULTIPLE FILE UPLOAD
+    Route::get('/multipleuploads', [MultipleuploadsController::class, 'index'])
+        ->name('uploads');
+
+    Route::post('/save', [MultipleuploadsController::class, 'store'])
+        ->name('uploads.store');
 });
+
  Route::post('/catering', [CateringController::class, 'store'])
     ->name('catering.store');
+
+
