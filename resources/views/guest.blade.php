@@ -91,7 +91,7 @@
 
 
     <!-- About Satrt -->
-    <div class="container-fluid py-6">
+    <div class="container-fluid py-6" id="about">
         <div class="container">
             <div class="row g-5 align-items-center">
                 <div class="col-lg-5 wow bounceInUp" data-wow-delay="0.1s">
@@ -190,7 +190,7 @@
 
 
     <!-- Service Start -->
-    <div class="container-fluid service py-6">
+    <div class="container-fluid service py-6" id="service">
         <div class="container">
             <div class="text-center wow bounceInUp" data-wow-delay="0.1s">
                 <small
@@ -310,7 +310,7 @@
 
 
     <!-- Events Start -->
-    <div class="container-fluid event py-6">
+    <div class="container-fluid event py-6" id="gallery">
         <div class="container">
             <div class="text-center wow bounceInUp" data-wow-delay="0.1s">
                 <small
@@ -594,7 +594,7 @@
 
 
     <!-- Menu Start -->
-    <div class="container-fluid menu bg-light py-6 my-6">
+    <div class="container-fluid menu bg-light py-6 my-6" id="menu">
         <div class="container">
             <div class="text-center mb-5">
                 <small
@@ -675,7 +675,7 @@
 
 
     <!-- Book Us Start -->
-    <div class="container-fluid contact py-6 wow bounceInUp" data-wow-delay="0.1s">
+    <div class="container-fluid contact py-6 wow bounceInUp" data-wow-delay="0.1s" id="contact">
         <div class="container">
             <div class="row g-0">
                 <div class="col-1">
